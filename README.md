@@ -133,26 +133,4 @@ python3 tools/generate_indoor_world.py
 colcon build --packages-select cleaning_robot_gazebo
 ```
 
-## Troubleshooting
 
-- **No `/scan` data / LiDAR not shown** – the world must load the `Sensors` system with `ogre2`
-  (already in `indoor_house.sdf`). On VMs without a GPU try `export LIBGL_ALWAYS_SOFTWARE=1`.
-- **Map does not appear in RViz** – check `ros2 run tf2_tools view_frames` shows `map → odom → base_footprint`,
-  and that every node uses sim time (`use_sim_time: true`, already set in the launch files).
-- **Robot does not move** – `ros2 topic echo /cmd_vel` while pressing teleop keys; `gz topic -e -t /cmd_vel`
-  should show the same commands on the Gazebo side.
-- **Smeared / doubled walls in the map** – drive slower and turn slower; fast rotations are the
-  usual cause of scan-matching errors.
-
-## Roadmap
-
-- [x] Indoor house world in Gazebo Harmonic
-- [x] Differential-drive cleaning robot with LiDAR + IMU
-- [x] Mapping with SLAM Toolbox
-- [ ] Localization on the saved map: AMCL vs SLAM Toolbox localization mode (accuracy vs Gazebo ground truth, kidnapped-robot test)
-- [ ] `robot_localization` EKF fusing wheel odometry + IMU
-- [ ] Nav2 point-to-point navigation
-- [ ] Coverage (cleaning-path) planning over the free space of the map
-=======
-Implement a SLAM system for a cleaning robot to navigate and  map a typical household with obstacles and furniture 
->>>>>>> f1353a2da6125295953db91954ed441712ebaa22
